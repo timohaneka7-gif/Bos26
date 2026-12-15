@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#17213a">
+<title>Bos26 — iOS 26 Concept</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 20% 20%, #f6b9b0, transparent 34%),
+    radial-gradient(ellipse at 80% 35%, #8e9ce9, transparent 35%),
+    radial-gradient(ellipse at 50% 90%, #48a3a6, transparent 42%),
+    linear-gradient(140deg, #1c2850, #121b32);
+}
+
+button {
+  color: white;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.status {
+  height: 48px;
+  padding: 14px 25px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 650;
+}
+
+.glass {
+  background: #ffffff26;
+  border: 1px solid #ffffff42;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px #10152b33;
+}
+
+/* Экран блокировки */
+
+.lock {
+  position: absolute;
+  inset: 12% 0 0;
+  text-align: center;
+  transition: .4s;
+}
+
+.date {
+  font-size: 18px;
+}
+
+.clock {
+  font-size: clamp(80px, 22vw, 115px);
+  font-weight: 650;
+  letter-spacing: -7px;
+  text-shadow: 0 5px 25px #25304a;
+}
+
+.widgets {
+  display: flex;
+  gap: 12px;
+  padding: 25px 22px;
+}
+
+.widget {
+  flex: 1;
+  text-align: left;
+  padding: 15px;
+}
+
+.widget b {
+  display: block;
+  font-size: 23px;
+  margin: 7px 0;
+}
+
+.bottom {
+  position: absolute;
+  bottom: 38px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 35px;
+}
+
+.circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #17213a66;
+  border: 1px solid #ffffff55;
+  font-size: 22px;
+}
+
+.hint {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  font-size: 12px;
+}
+
+/* Главный экран */
+
+.home {
+  position: absolute;
+  inset: 0;
+  padding: 48px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.03);
+  transition: .4s;
+}
+
+.welcome {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 28px 4px 5px;
+}
+
+.sub {
+  opacity: .8;
+  margin: 0 4px 22px;
+}
+
+.search {
+  padding: 14px 17px;
+  margin-bottom: 24px;
+  color: #ffffffc9;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px 10px;
+}
+
+.app {
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+}
+
+.app i {
+  font-style: normal;
+  width: min(17vw, 66px);
+  height: min(17vw, 66px);
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  box-shadow: 0 8px 20px #10152b55;
+  border: 1px solid #ffffff44;
+}
+
+.dock {
+  margin-top: auto;
+  padding: 12px 8px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.dock i {
+  width: 55px;
+  height: 55px;
+}
+
+.dock .app {
+  gap: 0;
+}
+
+/* Пункт управления */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  padding: 35px 22px;
+  background: #090e20aa;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+}
+
+.overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff2b;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tile {
+  padding: 18px;
+  min-height: 82px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+input {
+  width: 100%;
+  accent-color: white;
+  margin-top: 12px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 15px);
+  padding: 12px 18px;
+  background: #18233ddd;
+  border: 1px solid #ffffff44;
+  border-radius: 20px;
+  opacity: 0;
+  transition: .2s;
+  z-index: 10;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Анимация разблокировки */
+
+body.open .lock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-20px);
+}
+
+body.open .home {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="status">
+  <span id="smallTime">09:41</span>
+  <span>▂▄▆　Wi-Fi　▰</span>
+</div>
+
+<!-- Экран блокировки -->
+
+<section class="lock" id="lock">
+
+  <div class="date" id="date">Понедельник</div>
+
+  <div class="clock" id="clock">09:41</div>
+
+  <div class="widgets">
+
+    <div class="glass widget">
+      <small>Погода</small>
+      <b>☀️ 22°</b>
+      <small>Ясно</small>
+    </div>
+
+    <div class="glass widget">
+      <small>Календарь</small>
+      <b id="day">15</b>
+      <small>Нет событий</small>
+    </div>
+
+  </div>
+
+  <div class="bottom">
+    <button class="circle" onclick="toast('Камера — демо')">◉</button>
+    <button class="circle" onclick="control()">☼</button>
+  </div>
+
+  <div class="hint">
+    Нажми на экран, чтобы открыть
+  </div>
+
+</section>
+
+<!-- Главный экран -->
+
+<section class="home">
+
+  <div class="welcome">Добро пожаловать</div>
+  <div class="sub" id="today">Сегодня отличный день</div>
+
+  <div class="glass search" onclick="toast('Поиск Bos26')">
+    ⌕　Поиск
+  </div>
+
+  <div class="apps">
+
+    <button class="app" onclick="toast('Телефон')">
+      <i style="background:linear-gradient(145deg,#6ee6a1,#159b65)">☎️</i>
+      Телефон
+    </button>
+
+    <button class="app" onclick="toast('Сообщения')">
+      <i style="background:linear-gradient(145deg,#72e7a0,#18a66a)">💬</i>
+      Сообщения
+    </button>
+
+    <button class="app" onclick="toast('Фото')">
+      <i style="background:linear-gradient(145deg,#fff,#e9d8ff)">🌈</i>
+      Фото
+    </button>
+
+    <button class="app" onclick="toast('Камера')">
+      <i style="background:linear-gradient(145deg,#777,#20242d)">📷</i>
+      Камера
+    </button>
+
+    <button class="app" onclick="toast('Музыка')">
+      <i style="background:linear-gradient(145deg,#ff8b9c,#e52d66)">🎵</i>
+      Музыка
+    </button>
+
+    <button class="app" onclick="toast('Настройки')">
+      <i style="background:linear-gradient(145deg,#cbd4df,#657184)">⚙️</i>
+      Настройки
+    </button>
+
+    <button class="app" onclick="toast('Погода')">
+      <i style="background:linear-gradient(145deg,#76c8ff,#3974e9)">🌤️</i>
+      Погода
+    </button>
+
+    <button class="app" onclick="toast('Часы')">
+      <i style="background:linear-gradient(145deg,#f7f7f7,#aab3c4)">🕒</i>
+      Часы
+    </button>
+
+  </div>
+
+  <div class="glass dock">
+
+    <button class="app" onclick="toast('Телефон')">
+      <i style="background:linear-gradient(145deg,#6ee6a1,#159b65)">☎️</i>
+    </button>
+
+    <button class="app" onclick="toast('Safari')">
+      <i style="background:linear-gradient(145deg,#9be5ff,#2879e8)">🧭</i>
+    </button>
+
+    <button class="app" onclick="toast('Сообщения')">
+      <i style="background:linear-gradient(145deg,#72e7a0,#18a66a)">💬</i>
+    </button>
+
+    <button class="app" onclick="toast('Музыка')">
+      <i style="background:linear-gradient(145deg,#ff8b9c,#e52d66)">🎵</i>
+    </button>
+
+  </div>
+
+</section>
+
+<!-- Пункт управления -->
+
+<div class="overlay" id="panel">
+
+  <div class="head">
+    Пункт управления
+    <button class="close" onclick="control(false)">×</button>
+  </div>
+
+  <div class="grid">
+
+    <div class="glass tile">
+      ✈️　Wi-Fi
+      <br><br>
+      Bluetooth　◉
+    </div>
+
+    <div class="glass tile">
+      🌙　Фокус
+      <br><br>
+      Без звука
+    </div>
+
+    <div class="glass tile wide">
+      ☀️ Яркость
+      <input type="range" value="75">
+    </div>
+
+    <div class="glass tile wide">
+      🔊 Громкость
+      <input type="range" value="55">
+    </div>
+
+    <div class="glass tile">
+      🔒<br>Блокировка
+    </div>
+
+    <div class="glass tile">
+      ▣<br>Экран
+    </div>
+
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function tick() {
+  let d = new Date();
+
+  let t = d.toLocaleTimeString('ru-RU', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+
+  $('clock').textContent = t;
+  $('smallTime').textContent = t;
+
+  $('date').textContent =
+    d.toLocaleDateString('ru-RU', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    });
+
+  $('today').textContent = $('date').textContent;
+  $('day').textContent = d.getDate();
+}
+
+tick();
+setInterval(tick, 1000);
+
+$('lock').onclick = () => {
+  document.body.classList.add('open');
+};
+
+function control(v = true) {
+  $('panel').classList.toggle('show', v);
+}
+
+$('panel').onclick = e => {
+  if (e.target === $('panel')) control(false);
+};
+
+let timer;
+
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').classList.add('show');
+
+  clearTimeout(timer);
+
+  timer = setTimeout(() => {
+    $('toast').classList.remove('show');
+  }, 1600);
+}
+</script>
+
+</body>
+                                                               </html>
+                                                               
